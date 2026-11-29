@@ -1,6 +1,78 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1621"
+        }
+      ],
+      "destination": "https://www.marketingcy.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "201"
+        }
+      ],
+      "destination": "https://www.marketingcy.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2151"
+        }
+      ],
+      "destination": "https://www.marketingcy.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2152"
+        }
+      ],
+      "destination": "https://www.marketingcy.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2594"
+        }
+      ],
+      "destination": "https://www.marketingcy.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "274"
+        }
+      ],
+      "destination": "https://www.marketingcy.com/blog/",
+      "permanent": true
+    },
+    {
       "source": "/seo/",
       "destination": "https://www.marketingcy.com/seo-cyprus/",
       "permanent": true
@@ -27,28 +99,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "(1621|201|2151|2152|2594|274)"
-        }
-      ],
-      "destination": "/api/legacy-blog-redirect"
-    },
-    {
-      "source": "/blog/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "(1621|201|2151|2152|2594|274)"
-        }
-      ],
-      "destination": "/api/legacy-blog-redirect"
-    },
     {
       "source": "/blog/:slug/",
       "destination": "/api/blog-page?slug=:slug"
