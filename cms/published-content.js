@@ -4,7 +4,7 @@ const endpoint='https://lgrqurlpkogsbiidmuaa.supabase.co/rest/v1/cms_published_p
 const response=await fetch(endpoint,{headers:{apikey:'sb_publishable_66YqqBDBC3TwHFeVu9gCDg_r1mDPJB_'}});
 if(!response.ok)return;const p=(await response.json())[0];if(!p)return;
 const hero=document.querySelector('main .hero')||document.querySelector('main');
-const heading=hero?.querySelector('h1'),summary=hero?.querySelector('h1 + p');
+const heading=hero?.querySelector('[data-cms-tag="H1"],h1'),summary=hero?.querySelector('[data-cms-tag="H1"] + p,h1 + p');
 if(heading&&p.published_heading)heading.textContent=p.published_heading;
 if(summary&&p.published_summary)summary.textContent=p.published_summary;
 if(p.published_seo_title)document.title=p.published_seo_title;
