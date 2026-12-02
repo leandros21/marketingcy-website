@@ -185,7 +185,7 @@
   ],
   "functions": {
     "api/cms-page.js": {
-      "includeFiles": "{index.html,services/index.html,seo-cyprus/index.html,web-development-cyprus/index.html,about/index.html,contact/index.html,ppc-agency-cyprus/index.html,social-media-advertising-solutions/index.html,email-marketing-solutions/index.html,pricing/index.html,blog/index.html}"
+      "includeFiles": "{index.html,*/index.html}"
     }
   }
 }
