@@ -1,7 +1,22 @@
 {
-  "redirects": [
+  "functions": {
+    "api/cms-page.js": {
+      "includeFiles": "{index.html,*/index.html}"
+    }
+  },
+  "routes": [
     {
-      "source": "/",
+      "src": "/.*",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Frame-Options": "DENY",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/$",
       "has": [
         {
           "type": "query",
@@ -9,11 +24,13 @@
           "value": "1621"
         }
       ],
-      "destination": "https://www.marketingcy.com/blog/",
-      "permanent": true
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/blog/"
+      }
     },
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "query",
@@ -21,11 +38,13 @@
           "value": "201"
         }
       ],
-      "destination": "https://www.marketingcy.com/blog/",
-      "permanent": true
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/blog/"
+      }
     },
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "query",
@@ -33,11 +52,13 @@
           "value": "2151"
         }
       ],
-      "destination": "https://www.marketingcy.com/blog/",
-      "permanent": true
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/blog/"
+      }
     },
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "query",
@@ -45,11 +66,13 @@
           "value": "2152"
         }
       ],
-      "destination": "https://www.marketingcy.com/blog/",
-      "permanent": true
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/blog/"
+      }
     },
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "query",
@@ -57,11 +80,13 @@
           "value": "2594"
         }
       ],
-      "destination": "https://www.marketingcy.com/blog/",
-      "permanent": true
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/blog/"
+      }
     },
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "query",
@@ -69,123 +94,108 @@
           "value": "274"
         }
       ],
-      "destination": "https://www.marketingcy.com/blog/",
-      "permanent": true
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/blog/"
+      }
     },
     {
-      "source": "/seo/",
-      "destination": "https://www.marketingcy.com/seo-cyprus/",
-      "permanent": true
+      "src": "^/seo/$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/seo-cyprus/"
+      }
     },
     {
-      "source": "/web-design/",
-      "destination": "https://www.marketingcy.com/web-development-cyprus/",
-      "permanent": true
+      "src": "^/web-design/$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/web-development-cyprus/"
+      }
     },
     {
-      "source": "/ppc/",
-      "destination": "https://www.marketingcy.com/ppc-agency-cyprus/",
-      "permanent": true
+      "src": "^/ppc/$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/ppc-agency-cyprus/"
+      }
     },
     {
-      "source": "/social-media/",
-      "destination": "https://www.marketingcy.com/social-media-advertising-solutions/",
-      "permanent": true
+      "src": "^/social-media/$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/social-media-advertising-solutions/"
+      }
     },
     {
-      "source": "/email-marketing/",
-      "destination": "https://www.marketingcy.com/email-marketing-solutions/",
-      "permanent": true
+      "src": "^/email-marketing/$",
+      "status": 308,
+      "headers": {
+        "Location": "https://www.marketingcy.com/email-marketing-solutions/"
+      }
+    },
+    {
+      "src": "^/$",
+      "dest": "/api/cms-page?page=%2F"
+    },
+    {
+      "src": "^/services/$",
+      "dest": "/api/cms-page?page=%2Fservices%2F"
+    },
+    {
+      "src": "^/seo-cyprus/$",
+      "dest": "/api/cms-page?page=%2Fseo-cyprus%2F"
+    },
+    {
+      "src": "^/web-development-cyprus/$",
+      "dest": "/api/cms-page?page=%2Fweb-development-cyprus%2F"
+    },
+    {
+      "src": "^/about/$",
+      "dest": "/api/cms-page?page=%2Fabout%2F"
+    },
+    {
+      "src": "^/contact/$",
+      "dest": "/api/cms-page?page=%2Fcontact%2F"
+    },
+    {
+      "src": "^/ppc-agency-cyprus/$",
+      "dest": "/api/cms-page?page=%2Fppc-agency-cyprus%2F"
+    },
+    {
+      "src": "^/social-media-advertising-solutions/$",
+      "dest": "/api/cms-page?page=%2Fsocial-media-advertising-solutions%2F"
+    },
+    {
+      "src": "^/email-marketing-solutions/$",
+      "dest": "/api/cms-page?page=%2Femail-marketing-solutions%2F"
+    },
+    {
+      "src": "^/pricing/$",
+      "dest": "/api/cms-page?page=%2Fpricing%2F"
+    },
+    {
+      "src": "^/blog/$",
+      "dest": "/api/cms-page?page=%2Fblog%2F"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/blog/([^/]+)/$",
+      "dest": "/api/blog-page?slug=$1"
+    },
+    {
+      "src": "^/robots\\.txt$",
+      "dest": "/api/seo-file?type=robots"
+    },
+    {
+      "src": "^/llms\\.txt$",
+      "dest": "/api/seo-file?type=llms"
+    },
+    {
+      "src": "^/sitemap\\.xml$",
+      "dest": "/api/seo-file?type=sitemap"
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/api/cms-page?page=%2F"
-    },
-    {
-      "source": "/services/",
-      "destination": "/api/cms-page?page=%2Fservices%2F"
-    },
-    {
-      "source": "/seo-cyprus/",
-      "destination": "/api/cms-page?page=%2Fseo-cyprus%2F"
-    },
-    {
-      "source": "/web-development-cyprus/",
-      "destination": "/api/cms-page?page=%2Fweb-development-cyprus%2F"
-    },
-    {
-      "source": "/about/",
-      "destination": "/api/cms-page?page=%2Fabout%2F"
-    },
-    {
-      "source": "/contact/",
-      "destination": "/api/cms-page?page=%2Fcontact%2F"
-    },
-    {
-      "source": "/ppc-agency-cyprus/",
-      "destination": "/api/cms-page?page=%2Fppc-agency-cyprus%2F"
-    },
-    {
-      "source": "/social-media-advertising-solutions/",
-      "destination": "/api/cms-page?page=%2Fsocial-media-advertising-solutions%2F"
-    },
-    {
-      "source": "/email-marketing-solutions/",
-      "destination": "/api/cms-page?page=%2Femail-marketing-solutions%2F"
-    },
-    {
-      "source": "/pricing/",
-      "destination": "/api/cms-page?page=%2Fpricing%2F"
-    },
-    {
-      "source": "/blog/",
-      "destination": "/api/cms-page?page=%2Fblog%2F"
-    },
-    {
-      "source": "/blog/:slug/",
-      "destination": "/api/blog-page?slug=:slug"
-    },
-    {
-      "source": "/robots.txt",
-      "destination": "/api/seo-file?type=robots"
-    },
-    {
-      "source": "/llms.txt",
-      "destination": "/api/seo-file?type=llms"
-    },
-    {
-      "source": "/sitemap.xml",
-      "destination": "/api/seo-file?type=sitemap"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        }
-      ]
-    }
-  ],
-  "functions": {
-    "api/cms-page.js": {
-      "includeFiles": "{index.html,*/index.html}"
-    }
-  }
+  ]
 }
