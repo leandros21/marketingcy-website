@@ -100,6 +100,50 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/api/cms-page?page=%2F"
+    },
+    {
+      "source": "/services/",
+      "destination": "/api/cms-page?page=%2Fservices%2F"
+    },
+    {
+      "source": "/seo-cyprus/",
+      "destination": "/api/cms-page?page=%2Fseo-cyprus%2F"
+    },
+    {
+      "source": "/web-development-cyprus/",
+      "destination": "/api/cms-page?page=%2Fweb-development-cyprus%2F"
+    },
+    {
+      "source": "/about/",
+      "destination": "/api/cms-page?page=%2Fabout%2F"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/api/cms-page?page=%2Fcontact%2F"
+    },
+    {
+      "source": "/ppc-agency-cyprus/",
+      "destination": "/api/cms-page?page=%2Fppc-agency-cyprus%2F"
+    },
+    {
+      "source": "/social-media-advertising-solutions/",
+      "destination": "/api/cms-page?page=%2Fsocial-media-advertising-solutions%2F"
+    },
+    {
+      "source": "/email-marketing-solutions/",
+      "destination": "/api/cms-page?page=%2Femail-marketing-solutions%2F"
+    },
+    {
+      "source": "/pricing/",
+      "destination": "/api/cms-page?page=%2Fpricing%2F"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/api/cms-page?page=%2Fblog%2F"
+    },
+    {
       "source": "/blog/:slug/",
       "destination": "/api/blog-page?slug=:slug"
     },
@@ -138,5 +182,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/cms-page.js": {
+      "includeFiles": "{index.html,services/index.html,seo-cyprus/index.html,web-development-cyprus/index.html,about/index.html,contact/index.html,ppc-agency-cyprus/index.html,social-media-advertising-solutions/index.html,email-marketing-solutions/index.html,pricing/index.html,blog/index.html}"
+    }
+  }
 }
