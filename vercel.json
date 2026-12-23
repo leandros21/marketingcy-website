@@ -2,6 +2,9 @@
   "functions": {
     "api/cms-page.js": {
       "includeFiles": "{index.html,*/index.html}"
+    },
+    "api/blog-page.js": {
+      "includeFiles": "blog/article/index.html"
     }
   },
   "routes": [
@@ -177,6 +180,18 @@
     {
       "src": "^/blog/$",
       "dest": "/api/cms-page?page=%2Fblog%2F"
+    },
+    {
+      "src": "^/our-work/$",
+      "dest": "/api/cms-page?page=%2Four-work%2F"
+    },
+    {
+      "src": "^/privacy-policy/$",
+      "dest": "/api/cms-page?page=%2Fprivacy-policy%2F"
+    },
+    {
+      "src": "^/terms-and-conditions/$",
+      "dest": "/api/cms-page?page=%2Fterms-and-conditions%2F"
     },
     {
       "handle": "filesystem"
