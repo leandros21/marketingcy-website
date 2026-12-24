@@ -19,6 +19,13 @@
       "continue": true
     },
     {
+      "src": "^/(?:portfolio-4-columns-2|akame-villa)/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.marketingcy.com/our-work/"
+      }
+    },
+    {
       "src": "^/$",
       "has": [
         {
