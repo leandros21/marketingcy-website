@@ -33,9 +33,16 @@ export function renderCode(html, code) {
   const clean = html.replace(runtime, '');
   if (!code) return clean.replace(/<\/head>/i, close => fallback + close);
   // One pass over the template. Never reprocess a snippet or interpret $& etc.
-  return clean.replace(/<\/head>|<body\b[^>]*>|<\/body>/gi, tag => {
+  // Keep the charset declaration early. The CMS owns the single pixel initializer.
+  // If a template omits the charset, use the closing head tag as a fallback.
+  let pendingHead = code.head;
+  return clean.replace(/<meta\s+charset\s*=[^>]*>|<\/head>|<body\b[^>]*>|<\/body>/gi, tag => {
     const lower = tag.toLowerCase();
-    if (lower === '</head>') return code.head + tag;
+    if (lower.startsWith('<meta') || lower === '</head>') {
+      const snippet = pendingHead;
+      pendingHead = '';
+      return lower === '</head>' ? snippet + tag : tag + snippet;
+    }
     if (lower === '</body>') return code.body_end + tag;
     return tag + code.body_start;
   });
