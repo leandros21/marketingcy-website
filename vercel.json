@@ -4,7 +4,7 @@
       "includeFiles": "{index.html,*/index.html}"
     },
     "api/blog-page.js": {
-      "includeFiles": "blog/article/index.html"
+      "includeFiles": "{blog/article/index.html,404.html}"
     }
   },
   "routes": [
@@ -23,6 +23,34 @@
       "status": 301,
       "headers": {
         "Location": "https://www.marketingcy.com/our-work/"
+      }
+    },
+    {
+      "src": "^/search-engine-optimization-services/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.marketingcy.com/seo-cyprus/"
+      }
+    },
+    {
+      "src": "^/ppc-campaign-management/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.marketingcy.com/ppc-agency-cyprus/"
+      }
+    },
+    {
+      "src": "^/gr/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.marketingcy.com/"
+      }
+    },
+    {
+      "src": "^/gr/seo-cyprus/?$",
+      "status": 301,
+      "headers": {
+        "Location": "https://www.marketingcy.com/seo-cyprus/"
       }
     },
     {

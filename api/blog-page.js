@@ -5,16 +5,22 @@ import {publishedCode, renderCode, htmlCache} from './_lib/public-code.js';
 const supabase='https://lgrqurlpkogsbiidmuaa.supabase.co/rest/v1/cms_blog_posts';
 const key='sb_publishable_66YqqBDBC3TwHFeVu9gCDg_r1mDPJB_';
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function notFound(res) {
+  const page = await readFile(join(process.cwd(), '404.html'), 'utf8');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  return res.status(404).send(page);
+}
 export default async function handler(req,res){
  if(req.method!=='GET'&&req.method!=='HEAD')return res.status(405).end();
  const slug=String(req.query.slug||'');
- if(!/^[a-z0-9-]{1,180}$/.test(slug))return res.status(404).send('Article not found');
+ if(!/^[a-z0-9-]{1,180}$/.test(slug))return notFound(res);
  try{
   const pendingCode=publishedCode(key);
   const api=await fetch(supabase+'?select=slug,title,seo_title,meta_description,featured_image&status=eq.published&slug=eq.'+encodeURIComponent(slug)+'&limit=1',{headers:{apikey:key},signal:AbortSignal.timeout(6000)});
   if(!api.ok)throw Error('CMS unavailable');
   const posts=await api.json();
-  if(!posts.length)return res.status(404).send('Article not found');
+  if(!posts.length)return notFound(res);
   const origin='https://www.marketingcy.com';
   let html=await readFile(join(process.cwd(),'blog','article','index.html'),'utf8');
   const p=posts[0],canonical=origin+'/blog/'+encodeURIComponent(slug)+'/';
